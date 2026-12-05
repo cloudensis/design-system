@@ -71,7 +71,7 @@
 		"@cloudflare/vite-plugin": "^2.0.0-rc.8",
 		"@playwright/test": "^1.65.1",
 		"@types/node": "^26.6.11",
-		"cf": "^1.0.0-rc.6",
+		"cf": "^1.0.0-rc.7",
 		"hono": "^4.13.22",
 		"typescript": "^7.0.2",
 		"vite": "^8.4.1",
