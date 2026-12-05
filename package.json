@@ -70,7 +70,7 @@
 		"@biomejs/biome": "^2.6.9",
 		"@cloudflare/vite-plugin": "^2.0.0-rc.5",
 		"@playwright/test": "^1.65.1",
-		"@types/node": "^26.6.10",
+		"@types/node": "^26.6.11",
 		"cf": "^1.0.0-rc.6",
 		"hono": "^4.13.22",
 		"typescript": "^7.0.2",
