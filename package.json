@@ -68,7 +68,7 @@
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "^2.6.9",
-		"@cloudflare/vite-plugin": "^2.0.0-rc.5",
+		"@cloudflare/vite-plugin": "^2.0.0-rc.8",
 		"@playwright/test": "^1.65.1",
 		"@types/node": "^26.6.10",
 		"cf": "^1.0.0-rc.6",
