@@ -5,22 +5,22 @@ import { defineConfig } from "vite";
 const entries = globSync("src/{components,brand,icons,lib}/**/*.{ts,tsx}");
 
 export default defineConfig({
-	build: {
-		outDir: "dist",
-		lib: {
-			entry: entries,
-			formats: ["es"],
-			/* コンポーネントのスタイルは 1 ファイルにまとめる。 */
-			cssFileName: "components",
-		},
-		rolldownOptions: {
-			/* 依存パッケージは同梱しない。 */
-			external: (id) => !id.startsWith(".") && !id.startsWith("/"),
-			output: {
-				preserveModules: true,
-				preserveModulesRoot: "src",
-				entryFileNames: "[name].js",
-			},
-		},
-	},
+  build: {
+    outDir: "dist",
+    lib: {
+      entry: entries,
+      formats: ["es"],
+      /* コンポーネントのスタイルは 1 ファイルにまとめる。 */
+      cssFileName: "components",
+    },
+    rolldownOptions: {
+      /* 依存パッケージは同梱しない。 */
+      external: (id) => !id.startsWith(".") && !id.startsWith("/"),
+      output: {
+        preserveModules: true,
+        preserveModulesRoot: "src",
+        entryFileNames: "[name].js",
+      },
+    },
+  },
 });
