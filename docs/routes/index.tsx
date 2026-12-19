@@ -1,6 +1,6 @@
 import type { Handler } from "hono";
 import { Code } from "../code.tsx";
-import { siteName } from "../renderer";
+import { siteName } from "../renderer.tsx";
 
 const installCss = `@import "@cloudensis/design-system/index.css";`;
 

@@ -1,6 +1,6 @@
 import type { Env, Handler, Hono, MiddlewareHandler } from "hono";
 import { disableSSG, ssgParams } from "hono/ssg";
-import { compareRoutes, conflictKey, type ParsedRoute, parseRoute } from "./route";
+import { compareRoutes, conflictKey, type ParsedRoute, parseRoute } from "./route.ts";
 
 const methods = ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"] as const;
 
