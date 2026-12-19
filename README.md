@@ -37,4 +37,4 @@ import { Button } from "@cloudensis/design-system/components/button";
 2. 公開するバージョンのタグ（例: `0.12.0`）で GitHub の Release を作成する
 3. npm への publish とドキュメントサイトのデプロイが自動で行われる
 
-デプロイは [cf CLI](https://www.npmjs.com/package/cf) で Cloudflare Workers に行います（設定は `cloudflare.config.ts`）。Secrets の `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` が必要です。
+デプロイは [cf CLI](https://www.npmjs.com/package/cf) で Cloudflare Workers に行います（設定は `cloudflare.config.ts`）。Pull Request を開く・更新すると `pr-<number>.preview.design-system.cloudensis.com` に Preview がデプロイされ、閉じる・マージすると削除されます。Secrets の `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` が必要です。
