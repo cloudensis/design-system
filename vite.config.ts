@@ -1,14 +1,21 @@
-/// <reference types="vitest/config" />
 import { cloudflare } from "@cloudflare/vite-plugin";
-import { defineConfig } from "vite";
-import ssrPlugin from "vite-ssr-components/plugin";
+import { defineConfig } from "vite-plus";
 
-/* ドキュメントサイトの設定。パッケージのビルドは vite.lib.config.ts で行う。 */
 export default defineConfig({
-	/* パッケージで配布しているアセットを、そのままサイトでも配信する。 */
-	publicDir: "src/assets",
-	plugins: [cloudflare(), ssrPlugin()],
-	test: {
-		include: ["docs/**/*.test.ts"],
-	},
+  /* ドキュメントサイト。パッケージで配布しているアセットを、そのままサイトでも配信する。 */
+  publicDir: "src/assets",
+  plugins: [cloudflare()],
+  /* パッケージの配布物。CSS はビルドせず src のファイルをそのまま配布する。 */
+  pack: {
+    entry: ["src/{components,brand,icons}/**/*.tsx"],
+    unbundle: true,
+    fixedExtension: false,
+    dts: true,
+  },
+  lint: {
+    options: {
+      typeAware: true,
+      typeCheck: true,
+    },
+  },
 });

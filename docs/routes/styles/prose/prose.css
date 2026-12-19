@@ -1,0 +1,6 @@
+.prose-sample-not-prose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1.25rem;
+}

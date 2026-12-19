@@ -1,0 +1,17 @@
+.brand-logo-type {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.brand-lockups > :where(:not(:last-child)) {
+  margin-block-end: 0.5rem;
+}
+
+.brand-large-lockup {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.brand-sample {
+  overflow-x: auto;
+}

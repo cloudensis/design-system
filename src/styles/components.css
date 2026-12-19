@@ -1,0 +1,7 @@
+/* コンポーネントのスタイル。読み込む順に優先される。 */
+@import "../icons/icon.css";
+@import "../components/button.css";
+@import "../components/input.css";
+@import "../components/select.css";
+@import "../components/textarea.css";
+@import "../brand/cloudensis/logo.css";

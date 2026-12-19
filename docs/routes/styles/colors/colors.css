@@ -1,0 +1,38 @@
+.colors-swatch {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-sm);
+  vertical-align: middle;
+}
+
+.colors-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+
+  &::before {
+    content: "Aa";
+  }
+}
+
+.colors-border {
+  border-width: 1px;
+}
+
+.colors-outline {
+  outline-width: 2px;
+  outline-style: solid;
+}
+
+.colors-on-emphasis {
+  background-color: var(--background-color-emphasis);
+}
+
+.colors-checkbox {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+}

@@ -1,0 +1,27 @@
+@layer components {
+  @scope (.textarea) {
+    :scope {
+      width: 100%;
+      border: 1px solid var(--border-color-emphasis);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 1rem;
+    }
+
+    :scope::placeholder {
+      color: var(--text-color-muted);
+    }
+
+    :scope:disabled {
+      cursor: not-allowed;
+      color: var(--text-color-disabled);
+
+      &::placeholder {
+        color: var(--text-color-disabled);
+      }
+    }
+
+    :scope[aria-invalid="true"] {
+      border-color: var(--border-color-danger-emphasis);
+    }
+  }
+}
