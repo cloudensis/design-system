@@ -1,0 +1,10 @@
+@layer components {
+  /* 大きさは既定で 1rem 四方。 */
+  @scope (.icon) {
+    :scope {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}

@@ -1,15 +1,17 @@
 @layer components {
-  .textarea {
-    width: 100%;
-    border: 1px solid var(--border-color-emphasis);
-    border-radius: var(--radius-sm);
-    padding: 0.5rem 1rem;
+  @scope (.textarea) {
+    :scope {
+      width: 100%;
+      border: 1px solid var(--border-color-emphasis);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 1rem;
+    }
 
-    &::placeholder {
+    :scope::placeholder {
       color: var(--text-color-muted);
     }
 
-    &:disabled {
+    :scope:disabled {
       cursor: not-allowed;
       color: var(--text-color-disabled);
 
@@ -18,7 +20,7 @@
       }
     }
 
-    &[aria-invalid="true"] {
+    :scope[aria-invalid="true"] {
       border-color: var(--border-color-danger-emphasis);
     }
   }

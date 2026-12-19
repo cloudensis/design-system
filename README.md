@@ -22,14 +22,14 @@ import { Button } from "@cloudensis/design-system/components/button";
 
 ## 開発
 
-| script                                                  | 内容                                                                         |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `npm run dev`                                           | ドキュメントサイトの開発サーバー                                             |
-| `npm run build`                                         | 配布物を `dist/` にビルド（CSS Modules は `dist/components.css` にまとめる） |
-| `npm run build:docs`                                    | ドキュメントサイトをビルドし、各ページを SSG で HTML に書き出す              |
-| `npm test`                                              | ドキュメントサイトのルーターのテスト                                         |
-| `npm run lint` / `npm run format` / `npm run typecheck` | 静的チェック                                                                 |
-| `npm run test:a11y`                                     | ドキュメントサイトを axe で検査                                              |
+| script               | 内容                                                                 |
+| -------------------- | -------------------------------------------------------------------- |
+| `npm run dev`        | ドキュメントサイトの開発サーバー                                     |
+| `npm run build`      | コンポーネントを `dist/` にビルド（CSS はビルドせず `src` から配布） |
+| `npm run build:docs` | ドキュメントサイトをビルドし、各ページを SSG で HTML に書き出す      |
+| `npm run check`      | フォーマット・lint・型チェック（`npm run fix` で修正）               |
+| `npm test`           | ドキュメントサイトのテスト                                           |
+| `npm run test:a11y`  | ドキュメントサイトを axe で検査                                      |
 
 ## リリース
 

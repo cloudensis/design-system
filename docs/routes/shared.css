@@ -12,13 +12,13 @@
   margin-block-end: 1.5rem;
 }
 
-.heading2 {
+.heading-2 {
   font-size: var(--text-heading-2);
   font-weight: var(--text-heading-2--font-weight);
   line-height: var(--text-heading-2--line-height);
 }
 
-.heading3 {
+.heading-3 {
   font-size: var(--text-heading-3);
   font-weight: var(--text-heading-3--font-weight);
   line-height: var(--text-heading-3--line-height);
@@ -109,4 +109,22 @@
 
 .mono {
   font-family: var(--font-mono);
+}
+
+/* コードの見本。横スクロールは code が担う。 */
+@scope (.code) {
+  :scope {
+    border-radius: var(--radius-sm);
+    background-color: var(--background-color-emphasis);
+    color: var(--text-color-on-emphasis);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  code {
+    display: block;
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+  }
 }

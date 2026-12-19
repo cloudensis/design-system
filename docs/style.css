@@ -1,10 +1,12 @@
-/* index.css はビルド済みのコンポーネントのスタイルを読み込むため、ソースのファイルを個別に読み込む。 */
-@layer base, components;
+/* index.css と同じ順に、ソースのファイルを読み込む。 */
+@import "../src/styles/index.css";
 
-@import "../src/styles/fonts.css";
-@import "../src/styles/colors.css";
-@import "../src/styles/typography.css";
-@import "../src/styles/radius.css";
-@import "../src/styles/reset.css";
-@import "../src/styles/base.css";
-@import "../src/styles/prose.css";
+@import "./layout.css";
+@import "./side-nav.css";
+@import "./routes/shared.css";
+@import "./routes/assets/assets.css";
+@import "./routes/brand/cloudensis/cloudensis.css";
+@import "./routes/icons/icons.css";
+@import "./routes/styles/colors/colors.css";
+@import "./routes/styles/prose/prose.css";
+@import "./routes/styles/typography/typography.css";

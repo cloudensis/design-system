@@ -1,6 +1,4 @@
 import type { Handler } from "hono";
-import shared from "../shared.module.css";
-import styles from "./assets.module.css";
 
 const assets = [
   {
@@ -28,20 +26,20 @@ const assets = [
 
 function Page() {
   return (
-    <div class={shared.sections}>
+    <div class="sections">
       {assets.map((asset) => (
-        <section key={asset.file} class={shared.section}>
-          <h2 class={shared.heading3}>{asset.file}</h2>
-          <p class={shared.note}>
+        <section key={asset.file} class="section">
+          <h2 class="heading-3">{asset.file}</h2>
+          <p class="note">
             {asset.description}（{asset.width} × {asset.height}）
           </p>
-          <p class={shared.path}>@cloudensis/design-system/assets/{asset.file}</p>
+          <p class="path">@cloudensis/design-system/assets/{asset.file}</p>
           <img
             src={`/${asset.file}`}
             alt={asset.alt}
             width={asset.width}
             height={asset.height}
-            class={styles.image}
+            class="assets-image"
           />
         </section>
       ))}

@@ -1,23 +1,21 @@
 import type { Handler } from "hono";
-import { CodeBlock } from "../../../../src/components/code-block.tsx";
+import { Code } from "../../../code.tsx";
 import { Select } from "../../../../src/components/select.tsx";
-import { cn } from "../../../../src/lib/utils.ts";
-import shared from "../../shared.module.css";
 
 const importTsx = `import { Select } from "@cloudensis/design-system/components/select";
 
 <label for="type">種類</label>
 <Select id="type" name="type">
-	<option value="">選択してください</option>
-	<option value="a">選択肢 A</option>
+  <option value="">選択してください</option>
+  <option value="a">選択肢 A</option>
 </Select>`;
 
 function Page() {
   return (
     <>
-      <div class={cn(shared.preview, shared.fields)}>
-        <div class={shared.field}>
-          <label for="sample-select" class={shared.label}>
+      <div class="preview fields">
+        <div class="field">
+          <label for="sample-select" class="label">
             選択肢
           </label>
           <Select id="sample-select">
@@ -26,8 +24,8 @@ function Page() {
             <option value="b">選択肢 B</option>
           </Select>
         </div>
-        <div class={shared.field}>
-          <label for="sample-select-error" class={shared.label}>
+        <div class="field">
+          <label for="sample-select-error" class="label">
             エラー
           </label>
           <Select
@@ -39,12 +37,12 @@ function Page() {
             <option value="a">選択肢 A</option>
             <option value="b">選択肢 B</option>
           </Select>
-          <p id="sample-select-error-message" class={shared.error}>
+          <p id="sample-select-error-message" class="error">
             選択してください。
           </p>
         </div>
-        <div class={shared.field}>
-          <label for="sample-select-disabled" class={shared.label}>
+        <div class="field">
+          <label for="sample-select-disabled" class="label">
             disabled
           </label>
           <Select id="sample-select-disabled" disabled>
@@ -52,7 +50,7 @@ function Page() {
           </Select>
         </div>
       </div>
-      <CodeBlock lang="tsx">{importTsx}</CodeBlock>
+      <Code>{importTsx}</Code>
     </>
   );
 }

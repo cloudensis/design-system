@@ -1,6 +1,4 @@
 import type { JSX } from "hono/jsx";
-import { cn } from "../lib/utils.ts";
-import styles from "./textarea.module.css";
 
 type TextareaProps = JSX.IntrinsicElements["textarea"] & {
   class?: string;
@@ -8,7 +6,7 @@ type TextareaProps = JSX.IntrinsicElements["textarea"] & {
 
 export function Textarea({ class: className, children, ...props }: TextareaProps) {
   return (
-    <textarea class={cn(styles.textarea, className)} {...props}>
+    <textarea class={className ? `textarea ${className}` : "textarea"} {...props}>
       {children}
     </textarea>
   );

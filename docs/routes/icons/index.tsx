@@ -1,12 +1,9 @@
 import type { Handler } from "hono";
-import { CodeBlock } from "../../../src/components/code-block.tsx";
+import { Code } from "../../code.tsx";
 import { CheckIcon } from "../../../src/icons/check.tsx";
 import { CopyIcon } from "../../../src/icons/copy.tsx";
 import { MenuIcon } from "../../../src/icons/menu.tsx";
 import { XIcon } from "../../../src/icons/x.tsx";
-import { cn } from "../../../src/lib/utils.ts";
-import shared from "../shared.module.css";
-import styles from "./icons.module.css";
 
 const icons = [
   { name: "CheckIcon", file: "check", Component: CheckIcon },
@@ -18,7 +15,7 @@ const icons = [
 const importTsx = `import { CheckIcon } from "@cloudensis/design-system/icons/check";
 
 <CheckIcon />
-<CheckIcon class={styles.largeIcon} />
+<CheckIcon class="large-icon" />
 <CheckIcon label="完了" />`;
 
 function Page() {
@@ -28,16 +25,16 @@ function Page() {
         色は currentColor を使います。大きさは既定で 1rem 四方で、class で上書きできます。label
         を省略すると装飾として扱い、スクリーンリーダーから隠します。
       </p>
-      <CodeBlock lang="tsx">{importTsx}</CodeBlock>
-      <div class={shared.sections}>
+      <Code>{importTsx}</Code>
+      <div class="sections">
         {icons.map(({ name, file, Component }) => (
-          <section key={name} class={shared.section}>
-            <h2 class={shared.heading3}>{name}</h2>
-            <p class={shared.path}>@cloudensis/design-system/icons/{file}</p>
-            <div class={cn(shared.preview, shared.row, styles.icons)}>
+          <section key={name} class="section">
+            <h2 class="heading-3">{name}</h2>
+            <p class="path">@cloudensis/design-system/icons/{file}</p>
+            <div class="preview row icons-icons">
               <Component />
-              <Component class={styles.size6} />
-              <Component class={styles.size8} />
+              <Component class="icons-size-6" />
+              <Component class="icons-size-8" />
             </div>
           </section>
         ))}

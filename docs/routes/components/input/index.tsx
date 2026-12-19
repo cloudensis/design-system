@@ -1,53 +1,51 @@
 import type { Handler } from "hono";
-import { CodeBlock } from "../../../../src/components/code-block.tsx";
+import { Code } from "../../../code.tsx";
 import { Input } from "../../../../src/components/input.tsx";
-import { cn } from "../../../../src/lib/utils.ts";
-import shared from "../../shared.module.css";
 
 const importTsx = `import { Input } from "@cloudensis/design-system/components/input";
 
 <label for="email">メールアドレス</label>
 <Input type="email" id="email" placeholder="name@example.com" />`;
 
-const choiceTsx = `<label class={styles.choice}>
-	<Input type="checkbox" name="agree" />
-	利用規約に同意する
+const choiceTsx = `<label class="choice">
+  <Input type="checkbox" name="agree" />
+  利用規約に同意する
 </label>
 
 <fieldset>
-	<legend>プラン</legend>
-	<label class={styles.choice}>
-		<Input type="radio" name="plan" value="free" />
-		無料
-	</label>
-	<label class={styles.choice}>
-		<Input type="radio" name="plan" value="pro" />
-		有料
-	</label>
+  <legend>プラン</legend>
+  <label class="choice">
+    <Input type="radio" name="plan" value="free" />
+    無料
+  </label>
+  <label class="choice">
+    <Input type="radio" name="plan" value="pro" />
+    有料
+  </label>
 </fieldset>`;
 
 const errorTsx = `<label for="email">メールアドレス</label>
 <Input type="email" id="email" aria-invalid="true" aria-describedby="email-error" />
-<p id="email-error" class={styles.error}>メールアドレスの形式で入力してください。</p>`;
+<p id="email-error" class="error">メールアドレスの形式で入力してください。</p>`;
 
 function Page() {
   return (
     <>
-      <div class={cn(shared.preview, shared.fields)}>
-        <div class={shared.field}>
-          <label for="sample-text" class={shared.label}>
+      <div class="preview fields">
+        <div class="field">
+          <label for="sample-text" class="label">
             テキスト
           </label>
           <Input type="text" id="sample-text" placeholder="テキスト" />
         </div>
-        <div class={shared.field}>
-          <label for="sample-email" class={shared.label}>
+        <div class="field">
+          <label for="sample-email" class="label">
             メールアドレス
           </label>
           <Input type="email" id="sample-email" placeholder="name@example.com" />
         </div>
-        <div class={shared.field}>
-          <label for="sample-error" class={shared.label}>
+        <div class="field">
+          <label for="sample-error" class="label">
             エラー
           </label>
           <Input
@@ -57,37 +55,37 @@ function Page() {
             aria-invalid="true"
             aria-describedby="sample-error-message"
           />
-          <p id="sample-error-message" class={shared.error}>
+          <p id="sample-error-message" class="error">
             メールアドレスの形式で入力してください。
           </p>
         </div>
-        <div class={shared.field}>
-          <label for="sample-disabled" class={shared.label}>
+        <div class="field">
+          <label for="sample-disabled" class="label">
             disabled
           </label>
           <Input type="text" id="sample-disabled" placeholder="disabled" disabled />
         </div>
-        <label class={shared.choice}>
+        <label class="choice">
           <Input type="checkbox" />
           チェックボックス
         </label>
-        <fieldset class={shared.fieldset}>
-          <legend class={shared.legend}>ラジオボタン</legend>
-          <label class={shared.choice}>
+        <fieldset class="fieldset">
+          <legend class="legend">ラジオボタン</legend>
+          <label class="choice">
             <Input type="radio" name="sample-radio" />
             ラジオボタン A
           </label>
-          <label class={shared.choice}>
+          <label class="choice">
             <Input type="radio" name="sample-radio" />
             ラジオボタン B
           </label>
         </fieldset>
-        <label class={shared.choice}>
+        <label class="choice">
           <Input type="checkbox" disabled />
           disabled
         </label>
       </div>
-      <CodeBlock lang="tsx">{importTsx}</CodeBlock>
+      <Code>{importTsx}</Code>
       <div class="prose">
         <h2>チェックボックスとラジオボタン</h2>
         <p>
@@ -100,7 +98,7 @@ function Page() {
           で囲み、グループに名前を付けます。
         </p>
       </div>
-      <CodeBlock lang="tsx">{choiceTsx}</CodeBlock>
+      <Code>{choiceTsx}</Code>
       <div class="prose">
         <h2>エラー</h2>
         <p>
@@ -109,7 +107,7 @@ function Page() {
           で入力欄と結び付けます。Select と Textarea も同じです。
         </p>
       </div>
-      <CodeBlock lang="tsx">{errorTsx}</CodeBlock>
+      <Code>{errorTsx}</Code>
     </>
   );
 }

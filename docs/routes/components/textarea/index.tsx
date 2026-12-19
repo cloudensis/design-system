@@ -1,8 +1,6 @@
 import type { Handler } from "hono";
-import { CodeBlock } from "../../../../src/components/code-block.tsx";
+import { Code } from "../../../code.tsx";
 import { Textarea } from "../../../../src/components/textarea.tsx";
-import { cn } from "../../../../src/lib/utils.ts";
-import shared from "../../shared.module.css";
 
 const importTsx = `import { Textarea } from "@cloudensis/design-system/components/textarea";
 
@@ -12,15 +10,15 @@ const importTsx = `import { Textarea } from "@cloudensis/design-system/component
 function Page() {
   return (
     <>
-      <div class={cn(shared.preview, shared.fields)}>
-        <div class={shared.field}>
-          <label for="sample-textarea" class={shared.label}>
+      <div class="preview fields">
+        <div class="field">
+          <label for="sample-textarea" class="label">
             お問い合わせ内容
           </label>
           <Textarea id="sample-textarea" rows={4} placeholder="ご用件をお書きください" />
         </div>
-        <div class={shared.field}>
-          <label for="sample-textarea-error" class={shared.label}>
+        <div class="field">
+          <label for="sample-textarea-error" class="label">
             エラー
           </label>
           <Textarea
@@ -29,18 +27,18 @@ function Page() {
             aria-invalid="true"
             aria-describedby="sample-textarea-error-message"
           />
-          <p id="sample-textarea-error-message" class={shared.error}>
+          <p id="sample-textarea-error-message" class="error">
             お問い合わせ内容を入力してください。
           </p>
         </div>
-        <div class={shared.field}>
-          <label for="sample-textarea-disabled" class={shared.label}>
+        <div class="field">
+          <label for="sample-textarea-disabled" class="label">
             disabled
           </label>
           <Textarea id="sample-textarea-disabled" rows={2} placeholder="disabled" disabled />
         </div>
       </div>
-      <CodeBlock lang="tsx">{importTsx}</CodeBlock>
+      <Code>{importTsx}</Code>
     </>
   );
 }

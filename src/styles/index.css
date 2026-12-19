@@ -9,5 +9,4 @@
 @import "./base.css";
 @import "./prose.css";
 
-/* コンポーネントのスタイル。npm run build で dist に書き出す。 */
-@import "../../dist/components.css";
+@import "./components.css";

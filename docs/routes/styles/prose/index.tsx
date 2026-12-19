@@ -1,27 +1,24 @@
 import type { Handler } from "hono";
 import { Button } from "../../../../src/components/button.tsx";
-import { CodeBlock } from "../../../../src/components/code-block.tsx";
-import { cn } from "../../../../src/lib/utils.ts";
-import shared from "../../shared.module.css";
-import styles from "./prose.module.css";
+import { Code } from "../../../code.tsx";
 
 const samplePreCode = `npm install @cloudensis/design-system
 npm run dev`;
 
 const sampleNotProse = `<article class="prose">
-	<p>本文</p>
-	<div class="not-prose">
-		<ul>
-			<li>prose のスタイルが効かない</li>
-		</ul>
-	</div>
+  <p>本文</p>
+  <div class="not-prose">
+    <ul>
+      <li>prose のスタイルが効かない</li>
+    </ul>
+  </div>
 </article>`;
 
 function Page() {
   return (
     <>
       <p>記事本文を囲む要素に .prose を付けます。</p>
-      <article class={cn("prose", shared.preview)}>
+      <article class="prose preview">
         <p>
           この記事は <code>.prose</code> が扱う HTML タグを一通り並べたものです。本文の中では{" "}
           <strong>strong による強い強調</strong>や<em>em による強調</em>、
@@ -162,7 +159,7 @@ function Page() {
         <p>hr の下の段落です。区切り線の手前も、見出しと同じだけ余白を広げています。</p>
       </article>
 
-      <h2 class={shared.heading2}>not-prose</h2>
+      <h2 class="heading-2">not-prose</h2>
       <div class="prose">
         <p>
           .prose の中で、not-prose
@@ -170,25 +167,21 @@ function Page() {
         </p>
         <p>
           not-prose を付けた要素が p や pre
-          などのブロック要素なら、ほかのブロックと同じ前後の余白を受けます。CodeBlock
-          もこれに当たります。div には余白が付かないので、必要なら margin-block-end
-          などで付けてください。
+          などのブロック要素なら、ほかのブロックと同じ前後の余白を受けます。div
+          には余白が付かないので、必要なら margin-block-end などで付けてください。
         </p>
       </div>
-      <article class={cn("prose", shared.preview)}>
+      <article class="prose preview">
         <p>ここは .prose のスタイルが効く段落です。</p>
-        <div class={cn("not-prose", styles.notProse)}>
+        <div class="not-prose prose-sample-not-prose">
           <Button size="sm">not-prose の中</Button>
           <ul>
             <li>このリストにはマーカーが付かない</li>
           </ul>
         </div>
-        <p>
-          この段落も .prose のスタイルが効きます。CodeBlock は not-prose
-          を付けているので、記事の中に置いても prose の pre のスタイルを受けません。
-        </p>
+        <p>この段落も .prose のスタイルが効きます。</p>
       </article>
-      <CodeBlock lang="html">{sampleNotProse}</CodeBlock>
+      <Code>{sampleNotProse}</Code>
     </>
   );
 }

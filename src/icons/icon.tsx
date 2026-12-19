@@ -1,6 +1,4 @@
 import type { Child } from "hono/jsx";
-import { cn } from "../lib/utils.ts";
-import styles from "./icon.module.css";
 
 export type IconProps = {
   class?: string;
@@ -13,11 +11,11 @@ type IconBaseProps = IconProps & {
   children: Child;
 };
 
-/** 大きさは各アイコンで指定する。 */
+/** 大きさは既定で 1rem 四方。class で上書きできる。 */
 export function Icon({ class: className, label, viewBox, children }: IconBaseProps) {
   return (
     <svg
-      class={cn(styles.icon, className)}
+      class={className ? `icon ${className}` : "icon"}
       viewBox={viewBox}
       fill="none"
       stroke="currentColor"

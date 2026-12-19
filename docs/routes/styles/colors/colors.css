@@ -1,4 +1,4 @@
-.swatch {
+.colors-swatch {
   display: inline-block;
   width: 1.5rem;
   height: 1.5rem;
@@ -6,7 +6,7 @@
   vertical-align: middle;
 }
 
-.text {
+.colors-text {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -17,20 +17,20 @@
   }
 }
 
-.border {
+.colors-border {
   border-width: 1px;
 }
 
-.outline {
+.colors-outline {
   outline-width: 2px;
   outline-style: solid;
 }
 
-.onEmphasis {
+.colors-on-emphasis {
   background-color: var(--background-color-emphasis);
 }
 
-.checkbox {
+.colors-checkbox {
   display: inline-block;
   width: 1rem;
   height: 1rem;

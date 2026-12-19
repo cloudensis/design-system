@@ -1,7 +1,5 @@
 import type { Handler } from "hono";
 import typographyCss from "../../../../src/styles/typography.css?raw";
-import shared from "../../shared.module.css";
-import styles from "./typography.module.css";
 
 const typography = [...typographyCss.matchAll(/--text-([\w-]+?):\s*([^;]+);/g)].reduce<
   Record<string, Record<string, string>>
@@ -21,7 +19,7 @@ const fonts = [...typographyCss.matchAll(/^\s*--font-([\w-]+):\s*([^;]+);/gm)].m
 function Page() {
   return (
     <>
-      <table class={shared.table}>
+      <table class="table">
         <thead>
           <tr>
             <th>変数</th>
@@ -32,16 +30,16 @@ function Page() {
         <tbody>
           {fonts.map(({ name, value }) => (
             <tr key={name}>
-              <td class={styles.name}>--font-{name}</td>
-              <td class={shared.mono}>{value}</td>
-              <td class={styles.fontSample} style={`font-family: ${value}`}>
+              <td class="typography-name">--font-{name}</td>
+              <td class="mono">{value}</td>
+              <td class="typography-font-sample" style={`font-family: ${value}`}>
                 Aa あア亜 0123
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <table class={shared.table}>
+      <table class="table">
         <thead>
           <tr>
             <th>変数</th>
@@ -52,8 +50,8 @@ function Page() {
         <tbody>
           {Object.entries(typography).map(([name, style]) => (
             <tr key={name}>
-              <td class={styles.name}>--text-{name}</td>
-              <td class={shared.mono}>
+              <td class="typography-name">--text-{name}</td>
+              <td class="mono">
                 {Object.entries(style).map(([property, value]) => (
                   <div key={property}>
                     {property}: {value}

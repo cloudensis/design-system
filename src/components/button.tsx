@@ -1,22 +1,8 @@
 import type { JSX } from "hono/jsx";
-import { cn } from "../lib/utils.ts";
-import styles from "./button.module.css";
-
-const variants = {
-  variant: {
-    default: styles.variantDefault,
-    outline: styles.variantOutline,
-  },
-  size: {
-    default: styles.sizeDefault,
-    sm: styles.sizeSm,
-    icon: styles.sizeIcon,
-  },
-};
 
 type Variants = {
-  variant?: keyof typeof variants.variant;
-  size?: keyof typeof variants.size;
+  variant?: "default" | "outline";
+  size?: "default" | "sm" | "icon";
 };
 
 type ButtonProps = JSX.IntrinsicElements["button"] &
@@ -33,7 +19,9 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      class={cn(styles.button, variants.variant[variant], variants.size[size], className)}
+      class={className ? `button ${className}` : "button"}
+      data-variant={variant}
+      data-size={size}
       {...props}
     >
       {children}
@@ -56,14 +44,9 @@ export function LinkButton({
 }: LinkButtonProps) {
   return (
     <a
-      class={cn(
-        "not-prose",
-        styles.button,
-        styles.link,
-        variants.variant[variant],
-        variants.size[size],
-        className,
-      )}
+      class={className ? `not-prose button ${className}` : "not-prose button"}
+      data-variant={variant}
+      data-size={size}
       {...props}
     >
       {children}

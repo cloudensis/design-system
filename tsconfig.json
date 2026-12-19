@@ -4,15 +4,16 @@
     "lib": ["es2024"],
     "module": "preserve",
     "moduleResolution": "bundler",
-    "types": ["vite/client"],
+    "types": ["vite/client", "node", "@cloudflare/vitest-plugin/types"],
     "strict": true,
     "noEmit": true,
     "isolatedModules": true,
+    "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx",
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true
   },
-  "include": ["src", "docs", "*.config.ts", ".cloudflare/types"]
+  "include": ["src", "docs", "tests", "scripts", "*.config.ts", ".cloudflare/types"]
 }

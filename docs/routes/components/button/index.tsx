@@ -1,9 +1,7 @@
 import type { Handler } from "hono";
 import { Button, LinkButton } from "../../../../src/components/button.tsx";
-import { CodeBlock } from "../../../../src/components/code-block.tsx";
+import { Code } from "../../../code.tsx";
 import { MenuIcon } from "../../../../src/icons/menu.tsx";
-import { cn } from "../../../../src/lib/utils.ts";
-import shared from "../../shared.module.css";
 
 const importTsx = `import { Button } from "@cloudensis/design-system/components/button";
 import { MenuIcon } from "@cloudensis/design-system/icons/menu";
@@ -12,7 +10,7 @@ import { MenuIcon } from "@cloudensis/design-system/icons/menu";
 <Button variant="outline">キャンセル</Button>
 <Button size="sm">小さいボタン</Button>
 <Button variant="outline" size="icon" aria-label="メニュー">
-	<MenuIcon />
+  <MenuIcon />
 </Button>`;
 
 const linkTsx = `import { LinkButton } from "@cloudensis/design-system/components/button";
@@ -23,7 +21,7 @@ const linkTsx = `import { LinkButton } from "@cloudensis/design-system/component
 function Page() {
   return (
     <>
-      <div class={cn(shared.preview, shared.row)}>
+      <div class="preview row">
         <Button>default</Button>
         <Button disabled>default disabled</Button>
         <Button variant="outline">outline</Button>
@@ -31,7 +29,7 @@ function Page() {
           outline disabled
         </Button>
       </div>
-      <div class={cn(shared.preview, shared.row)}>
+      <div class="preview row">
         <Button size="sm">sm</Button>
         <Button size="sm" disabled>
           sm disabled
@@ -43,7 +41,7 @@ function Page() {
           outline sm disabled
         </Button>
       </div>
-      <div class={cn(shared.preview, shared.row)}>
+      <div class="preview row">
         <Button size="icon" aria-label="icon">
           <MenuIcon />
         </Button>
@@ -58,11 +56,11 @@ function Page() {
         </Button>
       </div>
       <p>size="icon" はアイコンだけのボタンです。文字がないため、aria-label で名前を付けます。</p>
-      <CodeBlock lang="tsx">{importTsx}</CodeBlock>
+      <Code>{importTsx}</Code>
 
-      <h2 class={shared.heading2}>LinkButton</h2>
+      <h2 class="heading-2">LinkButton</h2>
       <p>Button と同じ見た目の a 要素です。variant と size も同じものを使えます。</p>
-      <div class={cn(shared.preview, shared.row)}>
+      <div class="preview row">
         <LinkButton href="/">default</LinkButton>
         <LinkButton aria-disabled="true">default disabled</LinkButton>
         <LinkButton href="/" variant="outline">
@@ -72,7 +70,7 @@ function Page() {
           outline disabled
         </LinkButton>
       </div>
-      <div class={cn(shared.preview, shared.row)}>
+      <div class="preview row">
         <LinkButton href="/" size="sm">
           sm
         </LinkButton>
@@ -87,7 +85,7 @@ function Page() {
         </LinkButton>
       </div>
       <p>無効にするときは href を外し、aria-disabled="true" を付けます。</p>
-      <CodeBlock lang="tsx">{linkTsx}</CodeBlock>
+      <Code>{linkTsx}</Code>
     </>
   );
 }

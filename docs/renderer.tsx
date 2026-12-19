@@ -1,12 +1,10 @@
 import { jsxRenderer, useRequestContext } from "hono/jsx-renderer";
-import { Link, ViteClient } from "vite-ssr-components/hono";
 import { LogoLockup } from "../src/brand/cloudensis/logo-lockup.tsx";
 import { Button } from "../src/components/button.tsx";
 import { MenuIcon } from "../src/icons/menu.tsx";
 import { XIcon } from "../src/icons/x.tsx";
-import styles from "./layout.module.css";
-import { moduleStyles } from "./module-styles.ts";
 import { SideNav } from "./side-nav.tsx";
+import styleHref from "./style.css?url";
 
 export const siteName = "cloudensis design system";
 /* 静的に書き出すため、リクエストの URL ではなく本番の URL から OGP 画像の URL を作る。 */
@@ -47,30 +45,28 @@ export const renderer = jsxRenderer(({ children, title, description, noindex }) 
         {noindex && <meta name="robots" content="noindex, nofollow" />}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/logo.png" />
-        <Link href="/docs/style.css" rel="stylesheet" />
-        <style dangerouslySetInnerHTML={{ __html: moduleStyles }} />
-        <ViteClient />
+        <link rel="stylesheet" href={styleHref} />
       </head>
-      <body>
-        <header class={styles.header}>
+      <body class="layout">
+        <header class="header">
           <Button
             type="button"
             variant="outline"
             size="icon"
             popovertarget="mobile-nav"
             aria-label="メニュー"
-            class={styles.menuButton}
+            class="menu-button"
           >
             <MenuIcon />
           </Button>
-          <a href="/" class={styles.home}>
-            <LogoLockup class={styles.logo} />
-            <span class={styles.homeLabel}>design system</span>
+          <a href="/" class="home">
+            <LogoLockup class="logo" />
+            <span class="home-label">design system</span>
           </a>
         </header>
 
-        <div id="mobile-nav" popover="auto" class={styles.mobileNav}>
-          <header class={styles.mobileNavHeader}>
+        <div id="mobile-nav" popover="auto" class="mobile-nav">
+          <header class="mobile-nav-header">
             <Button
               type="button"
               variant="outline"
@@ -82,18 +78,18 @@ export const renderer = jsxRenderer(({ children, title, description, noindex }) 
               <XIcon />
             </Button>
           </header>
-          <div class={styles.mobileNavBody}>
+          <div class="mobile-nav-body">
             <SideNav current={current} />
           </div>
         </div>
 
-        <div class={styles.body}>
-          <aside class={styles.sideNav}>
+        <div class="container">
+          <aside class="sidebar">
             <SideNav current={current} />
           </aside>
-          <main class={styles.main}>
-            <div class={styles.content}>
-              <h1 class={styles.title}>{title}</h1>
+          <main class="main">
+            <div class="content">
+              <h1 class="title">{title}</h1>
               {children}
             </div>
           </main>
