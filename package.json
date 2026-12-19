@@ -39,7 +39,7 @@
   "scripts": {
     "dev": "cf dev",
     "build": "rm -rf dist && vp pack",
-    "build:docs": "cf build && node scripts/ssg.mjs",
+    "deploy": "cf deploy",
     "types": "cf workers types",
     "check": "cf workers types && vp check",
     "fix": "cf workers types && vp check --fix",

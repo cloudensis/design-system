@@ -1,10 +1,11 @@
 import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./docs/index.tsx" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
     name: "cloudensis-design-system-docs",
-    compatibilityDate: "2026-11-27",
-    entrypoint: "./docs/index.tsx",
+    entrypoint,
+    compatibilityDate: "2026-12-05",
     assets: {
       htmlHandling: "drop-trailing-slash",
     },

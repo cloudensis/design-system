@@ -1,11 +1,27 @@
 import { Hono } from "hono";
+import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
+import { secureHeaders } from "hono/secure-headers";
 import { trimTrailingSlash } from "hono/trailing-slash";
-import { type RouteModule, registerRoutes } from "./lib/router";
-import { renderer } from "./renderer";
+import type { AppEnv } from "./factory.ts";
+import { type RouteModule, registerRoutes } from "./lib/router/index.ts";
+import { renderer } from "./renderer.tsx";
 
-const app = new Hono<{ Bindings: Env }>();
+const app = new Hono<AppEnv>();
 
+app.use(
+  secureHeaders({
+    contentSecurityPolicy: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'none'"],
+      // トークンの見本で style 属性を使う
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'none'"],
+    },
+  }),
+);
+app.use(csrf());
 app.use(async (c, next) => {
   const ip = c.req.header("CF-Connecting-IP");
   if (ip) {

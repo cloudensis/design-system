@@ -20,4 +20,9 @@ describe("docs", () => {
     expect(res.status).toBe(404);
     expect(await res.text()).toContain("ページが見つかりません");
   });
+
+  it("セキュリティヘッダーを付ける", async () => {
+    const res = await request("/");
+    expect(res.headers.get("Content-Security-Policy")).toContain("script-src 'none'");
+  });
 });
