@@ -65,8 +65,5 @@
   },
   "peerDependencies": {
     "hono": "^4.13.13"
-  },
-  "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.2000"
   }
 }
