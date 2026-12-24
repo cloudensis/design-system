@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { nav } from "../docs/nav.ts";
+import { nav } from "../app/lib/nav.ts";
 
 const paths = nav.flatMap((group) => group.items.map((item) => item.href));
 
