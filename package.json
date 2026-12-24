@@ -40,10 +40,9 @@
     "dev": "cf dev",
     "build": "rm -rf dist && vp pack",
     "deploy": "cf deploy",
-    "types": "cf workers types",
     "check": "cf workers types && vp check",
     "fix": "cf workers types && vp check --fix",
-    "test": "vp test run",
+    "test": "cf workers types && vp test run",
     "test:a11y": "playwright test"
   },
   "dependencies": {
@@ -60,8 +59,7 @@
     "cf": "^1.2.0",
     "hono": "^5.0.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.2000",
-    "vite-plus": "^1.11.1",
-    "vitest": "^5.1.2"
+    "vite-plus": "^1.11.1"
   },
   "peerDependencies": {
     "hono": "^4.13.13"

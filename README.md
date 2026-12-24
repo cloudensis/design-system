@@ -31,6 +31,24 @@ import { Button } from "@cloudensis/design-system/components/button";
 | `npm test`          | ドキュメントサイトのテスト                                             |
 | `npm run test:a11y` | ドキュメントサイトを axe で検査                                        |
 
+## 構成
+
+```
+src/                      npm で配布するトークン・スタイル・コンポーネント
+app/                      ドキュメントサイト（構成は ts-http-server の雛形と同じ）
+├── index.ts              Worker のエントリーポイント
+├── http/
+│   ├── app.ts            全ルートとミドルウェア
+│   ├── factory.ts        Env の型と、ハンドラ・ミドルウェアを作る関数
+│   ├── handlers/         1 エンドポイント 1 ファイル。画面は page/ に置く
+│   ├── middleware/
+│   └── views/            画面の JSX と CSS
+└── lib/                  サイトの情報とサイドメニューの項目
+tests/                    Playwright による axe の検査
+```
+
+ページを追加するときは、`views/pages/`・`handlers/page/`・`http/app.ts` に加えて、`lib/nav.ts` にも追加する（テストと axe の検査は `nav.ts` のページを対象にする）。
+
 ## リリース
 
 1. 変更を main にマージする（`package.json` の `version` は `0.0.0` のまま変えない）
